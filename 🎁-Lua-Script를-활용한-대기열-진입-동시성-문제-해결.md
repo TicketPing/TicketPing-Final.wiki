@@ -16,23 +16,21 @@
 이때 여러 스레드가 동시에 작업열 인원 가능 여부를 확인하는 분기문을 통과함에 따라, 결과적으로 제한 개수 이상의 작업열 토큰이 저장되는 것이었다.
 
 ```java
-	@Override
-	public GeneralQueueTokenResponse enterWaitingQueue(String userId, String performanceId) {
-    	// 작업열 인원 여유 확인
-    	AvailableSlots availableSlots = workingQueueRepository.countAvailableSlots(CountAvailableSlotsCommand.create(performanceId));
-    	if (availableSlots.isLimited()) {
-        	return getWaitingTokenResponse(userId, performanceId);
-    	}
-    	return getWorkingTokenResponse(userId, performanceId);
-	}
+public GeneralQueueTokenResponse enterWaitingQueue(String userId, String performanceId) {
+// 작업열 인원 여유 확인
+    AvailableSlots availableSlots = workingQueueRepository.countAvailableSlots(CountAvailableSlotsCommand.create(performanceId));
+    if (availableSlots.isLimited()) {
+        return getWaitingTokenResponse(userId, performanceId);
+    }
+    return getWorkingTokenResponse(userId, performanceId);
+}
 ```
 
 ```java
-	@Override
-    public AvailableSlots countAvailableSlots(CountAvailableSlotsCommand command) {
-        RAtomicLong counter = redisRepository.getAtomicLong(command.getQueueName());
-        return AvailableSlots.from(counter.get());
-    }
+public AvailableSlots countAvailableSlots(CountAvailableSlotsCommand command) {
+    RAtomicLong counter = redisRepository.getAtomicLong(command.getQueueName());
+    return AvailableSlots.from(counter.get());
+}
 ```
 
 ## 2. Redis에서의 트랜잭션
