@@ -17,7 +17,7 @@
 
 ```java
 public GeneralQueueTokenResponse enterWaitingQueue(String userId, String performanceId) {
-// 작업열 인원 여유 확인
+    // 작업열 인원 여유 확인
     AvailableSlots availableSlots = workingQueueRepository.countAvailableSlots(CountAvailableSlotsCommand.create(performanceId));
     if (availableSlots.isLimited()) {
         return getWaitingTokenResponse(userId, performanceId);
