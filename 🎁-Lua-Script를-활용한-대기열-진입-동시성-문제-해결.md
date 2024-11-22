@@ -1,9 +1,9 @@
 ## 문제
 작업열 최대 크기 이상의 토큰이 저장되는 문제
         
-        (기댓값: 100, 결과값: 208)
+(기댓값: 100, 결과값: 208)
         
-    <img width="422" alt="대기열트러블슈팅1" src="https://github.com/user-attachments/assets/0a0fd99c-2c40-4003-bcbd-3428bd346fde">
+<img width="422" alt="대기열트러블슈팅1" src="https://github.com/user-attachments/assets/0a0fd99c-2c40-4003-bcbd-3428bd346fde">
         
     
 ## 원인  
@@ -24,4 +24,4 @@
 ## 해결
 Redis의 연산들을 하나의 트랙잭션으로 묶어서 수행 가능한 Lua Script로 변경하여 해결
     
-    <img width="424" alt="대기열트러블슈팅2" src="https://github.com/user-attachments/assets/d6fddd5e-fc1f-47ba-89c1-d6cc5ad66921">
+<img width="424" alt="대기열트러블슈팅2" src="https://github.com/user-attachments/assets/d6fddd5e-fc1f-47ba-89c1-d6cc5ad66921">
