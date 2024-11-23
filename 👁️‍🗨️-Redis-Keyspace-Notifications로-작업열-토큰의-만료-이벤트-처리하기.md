@@ -122,8 +122,8 @@ public class RedisExpirationListener implements MessageListener {
 
 tryLock()의 인자는 다음과 같다.
 > 1. timeout: 락을 획득하기 위해 대기할 최대 시간
-2. leaseTime: 락을 획득한 후 자동으로 해제될 때까지의 최대 시간
-3. unit: 시간 값을 설정
+> 2. leaseTime: 락을 획득한 후 자동으로 해제될 때까지의 최대 시간
+> 3. unit: 시간 값을 설정
 
 #### 결과
 2개의 인스턴스 실행 시 한쪽에서만 메서드를 실행하는 것을 확인할 수 있다.
