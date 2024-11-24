@@ -10,7 +10,7 @@
   
 - [😏 Kafka Producer 설정하기](https://github.com/TicketPing/TicketPing-Final/wiki/%F0%9F%98%8F-Kafka-Producer-%EC%84%A4%EC%A0%95%ED%95%98%EA%B8%B0)
 
-- [](https://github.com/TicketPing/TicketPing-Final/wiki/%F0%9F%A4%A5-Kafka-Consumer-%EC%84%A4%EC%A0%95%ED%95%98%EA%B8%B0)
+- [🤥 Kafka Consumer 설정하기](https://github.com/TicketPing/TicketPing-Final/wiki/%F0%9F%A4%A5-Kafka-Consumer-%EC%84%A4%EC%A0%95%ED%95%98%EA%B8%B0)
 
 ## ⚽️ 트러블슈팅
 
