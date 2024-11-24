@@ -150,7 +150,7 @@ public class KafkaProducerListener implements ProducerListener<String, String>  
 }
 ```
 ```java
-	@Bean
+    @Bean
     public KafkaTemplate<String, String> kafkaTemplate(KafkaProducerListener kafkaProducerListener) {
         KafkaTemplate<String, String> kafkaTemplate = new KafkaTemplate<>(producerFactory());
         kafkaTemplate.setProducerListener(kafkaProducerListener);
