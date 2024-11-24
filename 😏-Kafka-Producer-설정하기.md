@@ -150,12 +150,12 @@ public class KafkaProducerListener implements ProducerListener<String, String>  
 }
 ```
 ```java
-    @Bean
-    public KafkaTemplate<String, String> kafkaTemplate(KafkaProducerListener kafkaProducerListener) {
-        KafkaTemplate<String, String> kafkaTemplate = new KafkaTemplate<>(producerFactory());
-        kafkaTemplate.setProducerListener(kafkaProducerListener);
-        return kafkaTemplate;
-    }
+@Bean
+public KafkaTemplate<String, String> kafkaTemplate(KafkaProducerListener kafkaProducerListener) {
+    KafkaTemplate<String, String> kafkaTemplate = new KafkaTemplate<>(producerFactory());
+    kafkaTemplate.setProducerListener(kafkaProducerListener);
+    return kafkaTemplate;
+}
 ```
 ![](https://velog.velcdn.com/images/nickygod/post/545da1cb-da44-4a58-8636-3fe1c954c8db/image.png)
 
