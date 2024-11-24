@@ -10,6 +10,8 @@
   
 - [😏 Kafka Producer 설정하기](https://github.com/TicketPing/TicketPing-Final/wiki/%F0%9F%98%8F-Kafka-Producer-%EC%84%A4%EC%A0%95%ED%95%98%EA%B8%B0)
 
+- [](https://github.com/TicketPing/TicketPing-Final/wiki/%F0%9F%A4%A5-Kafka-Consumer-%EC%84%A4%EC%A0%95%ED%95%98%EA%B8%B0)
+
 ## ⚽️ 트러블슈팅
 
 - [🎁 Lua Script를 활용한 대기열 진입 동시성 문제 해결](https://github.com/TicketPing/TicketPing-Final/wiki/%F0%9F%8E%81-Lua-Script%EB%A5%BC-%ED%99%9C%EC%9A%A9%ED%95%9C-%EB%8C%80%EA%B8%B0%EC%97%B4-%EC%A7%84%EC%9E%85-%EB%8F%99%EC%8B%9C%EC%84%B1-%EB%AC%B8%EC%A0%9C-%ED%95%B4%EA%B2%B0)
