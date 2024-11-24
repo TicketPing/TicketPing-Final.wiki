@@ -1,4 +1,4 @@
-어플리케이션에서 Kafka로 메시지를 발행하는 `Producer` 설정해보도록 하자.
+어플리케이션에서 Kafka로 메시지를 발행하는 `Producer` 설정을 해보도록 하자.
 
 ## 1. ACK 설정 
 `ACK(Acknowledgment)`는 메시지 전송 후 브로커로부터 받는 성공 응답을 의미한다. 
