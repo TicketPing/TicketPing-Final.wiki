@@ -29,7 +29,7 @@
 Redis의 자동 페일오버 기능을 지원하는 방법에는 `Sentinel`과 `Cluster`가 존재한다.
 
 ### Sentinel
-Sentinel은 마스터-슬레이브 구조를 가지며 마스터의 장애를 감지하게 되면, 슬레이브를 새로운 마스터로 승격키기게 된다.
+Sentinel은 마스터-슬레이브 구조를 가지며 마스터의 장애를 감지하게 되면, 슬레이브를 새로운 마스터로 승격시키기게 된다.
 
 ![](https://velog.velcdn.com/images/nickygod/post/5bffff7a-814e-4310-81b2-d9e0cbf0415a/image.png)
 
