@@ -14,7 +14,7 @@ Kafka의 Producer는 다음과 같이 Serializer를 사용해서 byte 배열로 
 > ### linger.ms
 > 전송 대기 시간. 설정한 시간만큼 배치가 차기를 기다렸다 전송한다.
 
-## 1. ACK 설정 
+## 2. ACK 설정 
 `ACK(Acknowledgment)`는 메시지 전송 후 브로커로부터 받는 성공 응답을 의미한다. 
 
 설정을 통해 어떤 방식으로 응답을 받을지 정할 수 있다.
@@ -39,7 +39,7 @@ Kafka의 Producer는 다음과 같이 Serializer를 사용해서 byte 배열로 
 
 가장 높은 데이터 내구성을 보장하지만, 모든 복제본이 성공적으로 저장되어야 하므로 속도가 느려진다. 
 
-## 2. 멱등성 설정
+## 3. 멱등성 설정
 
 `멱등성`은 특정 연산을 여러 번 수행해도 결과가 동일하게 유지되는 성질을 의미한다. 따라서 멱등성 활성화를 하면 카프카에 같은 메시지를 여러 번 보내게 되더라도 1회만 처리하게 할 수 있다. 
 
@@ -83,7 +83,7 @@ Kafka의 Producer는 다음과 같이 Serializer를 사용해서 byte 배열로 
 
 > https://cwiki.apache.org/confluence/display/KAFKA/An+analysis+of+the+impact+of+max.in.flight.requests.per.connection+and+acks+on+Producer+performance
 
-## 3. 재전송 설정 
+## 4. 재전송 설정 
 Kafka 프로듀서가 메시지를 브로커에 전송할 때, 브로커는 성공 응답(ACK) 또는 오류 코드를 반환한다. 
 
 이때 오류 코드에 따라 `재전송 가능한 오류`와 `재전송 불가능한 오류`로 분류된다.
@@ -138,7 +138,7 @@ Kafka 프로듀서가 메시지를 브로커에 전송할 때, 브로커는 성�
 
 따라서 `delivery.timeout.ms`로 제어하는 것이 권장되는 방식이라고 한다.
 
-## 4. 메시지 전송 로깅
+## 5. 메시지 전송 로깅
 마지막으로 메시지 발행 이후 성공 여부에 따라 로깅하는 방법에 대해 알아보자. 
 
 Spring Kafka는 프로듀서의 전송 결과를 수신하는 `ProducerListener`를 제공한다.
@@ -174,8 +174,12 @@ public KafkaTemplate<String, String> kafkaTemplate(KafkaProducerListener kafkaPr
 ```
 ![](https://velog.velcdn.com/images/nickygod/post/545da1cb-da44-4a58-8636-3fe1c954c8db/image.png)
 
-## 5. KafkaProducerConfig
+## 6. KafkaProducerConfig
 최종적으로 완성된 설정은 다음과 같다.
+
+우선 처리량에 관한 설정은 실질적인 테스트가 어렵다고 판단해 default로 두었다. 
+
+그리고 메시지의 중복 전송 방지와 내구성을 위해 `멱등성 활성화`와 `ack=all` 설정을, 어느 정도의 속도를 보장하기 위해 `max.in.flight.requests.per.connection`은 3으로 주었다.
 
 ```java
 @Configuration
