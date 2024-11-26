@@ -1,5 +1,19 @@
 ## 작성자: 태원
 
+## 1. 처리량 설정 
+Kafka의 Producer는 다음과 같이 Serializer를 사용해서 byte 배열로 변환한 후 배치로 버퍼에 저장한다.
+
+이후 Sender는 별도의 쓰레드를 통해 배치가 꽉 차거나 일정 시간이 지나면 브로커로 버퍼를 전달한다.
+
+![](https://velog.velcdn.com/images/nickygod/post/b31152d6-6880-4c08-9ff2-3228b21c7ed7/image.png)
+
+이때 다음의 설정들이 처리량에 영향을 준다.
+
+> ### batch.size
+> 배치의 크기. 다 차게 되면 전송한다.
+> ### linger.ms
+> 전송 대기 시간. 설정한 시간만큼 배치가 차기를 기다렸다 전송한다.
+
 ## 1. ACK 설정 
 `ACK(Acknowledgment)`는 메시지 전송 후 브로커로부터 받는 성공 응답을 의미한다. 
 
