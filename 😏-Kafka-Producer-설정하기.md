@@ -32,6 +32,15 @@
 `enable.idempotence`를 true로 설정함으로써 멱등성 활성화를 할 수 있다.
 > props.put(ProducerConfig.ENABLE_IDEMPOTENCE_CONFIG, true);
 
+### 순서 보장
+기본적으로 메시지의 순서를 보장하려면 `max.in.flight.requests.per.connection`를 1로 설정하여 한 번에 하나의 요청만 처리되게 해야한다.
+
+하지만 이렇게 되면 순서는 보장되지만 성능이 저하된다는 문제가 있다. 
+
+해당 자료에 의하면 멱등성 활성화를 하면 `max.in.flight.requests.per.connection`를 5까지 설정하여도 메시지 순서를 보장할 수 있다고 한다. 
+> https://learn.conduktor.io/kafka/kafka-producer-retries/
+
+어떻게 가능한걸까?
 
 멱등성 활성화를 하게되면 각 메시지에 시퀀스 번호를 부여하고, 브로커는 이 번호를 확인하여 순서가 맞지 않는 메시지를 거부하게된다.
 
@@ -52,14 +61,6 @@
 > 4. M1 재전송 성공
 > 5. M2, M3 재전송 성공
 > → 순서: M1 → M2 → M3
-
-### 순서 보장
-기본적으로 메시지의 순서를 보장하려면 `max.in.flight.requests.per.connection`를 1로 설정하여 한 번에 하나의 요청만 처리되게 해야한다.
-
-하지만 이렇게 되면 순서는 보장되지만 성능이 저하된다는 문제가 있다. 
-
-해당 자료에 의하면 멱등성 활성화를 하면 `max.in.flight.requests.per.connection`를 5까지 설정하여도 메시지 순서를 보장할 수 있다고 한다. 
-> https://learn.conduktor.io/kafka/kafka-producer-retries/
 
 ### ack=all
 `Kafka 3.0` 버전부터는 `enable.idempotence`의 기본값이 true로 변경되어 이에 딸려오는 추가 옵션인 `ack` 옵션 또한 all로 강제하고 있다.
