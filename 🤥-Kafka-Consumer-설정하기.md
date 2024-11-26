@@ -111,7 +111,7 @@ Spring Kafka에선 다음과 같이 `DefaultErrorHandler`를 통해 재시도와
 ## 5. KafkaConsumerConfig
 완성한 설정은 다음과 같다.
 
-Producer와 마찬가지로 처리량에 관한 설정은 Default로 두었고, 정확한 메시지 처리를 보장하기 위해 `수동 커밋` 설정을 하였다. 
+Producer와 마찬가지로 처리량에 관한 설정은 default로 두었고, 정확한 메시지 처리를 보장하기 위해 `수동 커밋` 설정을 하였다. 
 
 또한, 메시지의 실패 처리를 위해 재시도 횟수와 `DLQ` 설정을 해주었다.
 
