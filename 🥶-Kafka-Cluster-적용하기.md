@@ -5,7 +5,7 @@ Redis Cluster에 이어 이번엔 `Kafka Cluster`를 구축해보도록 하겠�
 ## 1. Kafka Cluster
 `Kafka Cluster`는 여러 개의 브로커로 구성되며 다음의 장점을 가지고 있다.
 
-![](https://velog.velcdn.com/images/nickygod/post/87aabd9a-cb24-4927-94f3-0da0f271cb0d/image.png)
+<img src="https://velog.velcdn.com/images/nickygod/post/87aabd9a-cb24-4927-94f3-0da0f271cb0d/image.png" width="600" height="400">
 
 > #### 높은 확장성
 > 수평 확장을 지원하여, 필요에 따라 브로커를 추가함으로써 처리 용량을 쉽게 늘릴 수 있다.
@@ -28,9 +28,11 @@ Redis Cluster에 이어 이번엔 `Kafka Cluster`를 구축해보도록 하겠�
 
 ### 가용성과 안정성의 균형
 
-공식 문서에 따르면 권장 되는 옵션은 `replication.factor=3`, `min.insync.replicas=2`이라고 한다.
+공식 문서에 따르면 권장 되는 옵션은 `ack=all`, `replication.factor=3`, `min.insync.replicas=2`이라고 한다.
 
 > https://kafka.apache.org/documentation
+
+<img src="https://velog.velcdn.com/images/nickygod/post/b0fe23aa-68a4-4f9e-8104-41e8d96d440e/image.png" width="600" height="400">
 
 min.insync.replicas를 replication.factor과 동일하게 설정하면 메시지의 안전성을 가장 높게 보장할 수 있지만, 1대의 브로커에 이상이 생기게 되더라도 전체 시스템에 장애가 생기기 때문에 가용성 면에서 적게 잡는 것이 좋다고 한다.
 
