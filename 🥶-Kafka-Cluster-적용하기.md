@@ -23,7 +23,7 @@ Redis Cluster에 이어 이번엔 `Kafka Cluster`를 구축해보도록 하겠�
 > #### replication.factor
 > 각 Topic의 Partition을 몇 개의 브로커에 복제할지 정하는 설정.
 > #### min.insync.replicas
-> 리더 브로커가 메시지를 수신하고 확인하기 위해 필요한 최소한의 ISR(인싱크 복제본) 수.
+> 리더 브로커가 메시지를 수신하고 확인하기 위해 필요한 최소한의 ISR(인싱크 복제본) 수.   
 > ISR의 개수가 `min.insync.replicas` 보다 적게 된다면 Producer에게 예외를 발생 시키게 된다.
 
 ### 가용성과 안정성의 균형
